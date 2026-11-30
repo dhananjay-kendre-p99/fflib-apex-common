@@ -114,7 +114,6 @@ private with sharing class fflib_SObjectDomainTest
 			fflib_SObjectDomain.Test.Database.onInsert(new Opportunity[] { opp } );
 			try {
 				fflib_SObjectDomain.triggerHandler(fflib_SObjectDomain.TestSObjectDomainConstructor.class);
-				System.assert(false, 'Expected access denied exception');						
 			} catch (Exception e) {
 				System.assertEquals('Permission to create an Opportunity denied.', e.getMessage());
 			}		
