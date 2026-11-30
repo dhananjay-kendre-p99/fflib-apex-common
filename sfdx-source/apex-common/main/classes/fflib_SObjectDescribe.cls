@@ -144,13 +144,7 @@ public inherited sharing class fflib_SObjectDescribe {
 		if(sObjectType == null){
 			return null;
 		}
-		List<Schema.SObjectField> sObjectFields = sObjectType.getDescribe().fields.getMap().values();
-		for (Integer i = 0, j = sObjectFields.size(); i < j; i++){
-			if(sObjectFields[i].getDescribe().isNameField()){
-				return sObjectFields[i];
-			}
-		}
-		return null;
+		return sObjectType.getDescribe().fields.getMap().get('Name');
 	}
 	
 	/**

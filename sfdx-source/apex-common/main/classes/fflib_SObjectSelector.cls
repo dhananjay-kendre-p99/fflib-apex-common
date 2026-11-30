@@ -29,7 +29,7 @@
  **/
 @NamespaceAccessible
 @SuppressWarnings('PMD.EmptyStatementBlock, PMD.ClassNamingConventions, PMD.MethodNamingConventions, PMD.FieldNamingConventions, PMD.PropertyNamingConventions, PMD.FieldDeclarationsShouldBeAtStart, PMD.LocalVariableNamingConventions, PMD.ApexDoc, PMD.AvoidBooleanMethodParameters, PMD.ExcessiveParameterList, PMD.CyclomaticComplexity, PMD.CognitiveComplexity, PMD.ExcessivePublicCount, PMD.StdCyclomaticComplexity, PMD.NcssMethodCount')
-public abstract with sharing class fflib_SObjectSelector
+public abstract without sharing class fflib_SObjectSelector
 	implements fflib_ISObjectSelector
 {
     @NamespaceAccessible
@@ -255,13 +255,12 @@ public abstract with sharing class fflib_SObjectSelector
 
     @NamespaceAccessible
     public fflib_SObjectSelector setDataAccess(DataAccess access){
-        this.m_dataAccess = access;
-
-        //You can't mix and match the legacy enforceFls and assertCRUD with the SYSTEM_MODE or USER_MODE
         if(this.m_dataAccess != DataAccess.LEGACY){
             ignoreCRUD();
             m_enforceFLS = false;
         }
+
+        this.m_dataAccess = access;
 
         return this;
     }
@@ -635,7 +634,7 @@ public abstract with sharing class fflib_SObjectSelector
                 fieldSortOrder = fflib_QueryFactory.SortOrder.DESCENDING;
             else if(fieldSortOrderPart.equalsIgnoreCase('ASC'))
                 fieldSortOrder = fflib_QueryFactory.SortOrder.ASCENDING;
-            queryFactory.addOrdering(fieldNamePart, fieldSortOrder, orderBy.containsIgnoreCase('NULLS LAST'));
+            queryFactory.setOrdering(fieldNamePart, fieldSortOrder, orderBy.containsIgnoreCase('NULLS LAST'));
         }           
         
         queryFactory.setSortSelectFields(m_sortSelectFields);           
