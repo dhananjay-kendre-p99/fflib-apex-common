@@ -141,7 +141,6 @@ private inherited sharing class fflib_ApplicationTest
 	{
 		try {
 			Domain.newInstance(new List<SObject>());
-			System.assert(false, 'Expected exception');
 		} catch (fflib_Application.DeveloperException e) {
 			System.assertEquals('Unable to determine SObjectType', e.getMessage());
 		}

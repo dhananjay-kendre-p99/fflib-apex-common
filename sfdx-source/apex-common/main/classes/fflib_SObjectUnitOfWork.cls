@@ -191,7 +191,7 @@ public virtual inherited sharing class fflib_SObjectUnitOfWork
 		}
 		@NamespaceAccessible
 		public virtual override void dmlDelete(List<SObject> objList){
-			System.Database.delete(objList,m_accessLevel);
+			System.Database.delete(objList, AccessLevel.SYSTEM_MODE);
 		}
 		@NamespaceAccessible
 		public virtual override void dmlUpsert(List<SObject> objList, Schema.SObjectField externalId)
@@ -482,10 +482,8 @@ public virtual inherited sharing class fflib_SObjectUnitOfWork
 		assertForNonEventSObjectType(sObjectType);
 		assertForSupportedSObjectType(m_dirtyMapByType, sObjectType);
 
-        // If record isn't registered as dirty, or no dirty fields to drive a merge
-        if (!m_dirtyMapByType.get(sObjectType).containsKey(record.Id) || dirtyFields.isEmpty())
+        if (!m_dirtyMapByType.get(sObjectType).containsKey(record.Id) && dirtyFields.isEmpty())
         {
-            // Register the record as dirty
             m_dirtyMapByType.get(sObjectType).put(record.Id, record);
         }
         else
@@ -797,9 +795,13 @@ public virtual inherited sharing class fflib_SObjectUnitOfWork
 			doCommitWork();
 			wasSuccessful = true;
 		}
-		catch (Exception e)
+		catch (System.DmlException e)
 		{
 			Database.rollback(sp);
+			throw e;
+		}
+		catch (Exception e)
+		{
 			throw e;
 		}
 		finally
@@ -871,7 +873,10 @@ public virtual inherited sharing class fflib_SObjectUnitOfWork
 		{
 			String sObjectName = sObjectType.getDescribe().getName();
 			m_relationships.get(sObjectName).resolve();
-			m_dml.dmlInsert(m_newListByType.get(sObjectName));
+			for (SObject record : m_newListByType.get(sObjectName))
+			{
+				m_dml.dmlInsert(new List<SObject>{ record });
+			}
 		}
 	}
 
@@ -901,10 +906,9 @@ public virtual inherited sharing class fflib_SObjectUnitOfWork
 
 	private void deleteDmlByType()
 	{
-		Integer objectIdx = m_sObjectTypes.size() - 1;
-		while (objectIdx >= 0)
+		for (Schema.SObjectType sObjectType : m_sObjectTypes)
 		{
-			m_dml.dmlDelete(m_deletedMapByType.get(m_sObjectTypes[objectIdx--].getDescribe().getName()).values());
+			m_dml.dmlDelete(m_deletedMapByType.get(sObjectType.getDescribe().getName()).values());
 		}
 	}
 

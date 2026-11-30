@@ -117,10 +117,9 @@ public inherited sharing virtual class fflib_Application
 		@NamespaceAccessible
 		public virtual fflib_ISObjectUnitOfWork newInstance(List<SObjectType> objectTypes, fflib_SObjectUnitOfWork.IDML dml)
 		{
-			// Mock?
 			if(m_mockUow!=null)
 				return m_mockUow;
-			return new fflib_SObjectUnitOfWork(objectTypes, dml);
+			return new fflib_SObjectUnitOfWork(m_objectTypes, dml);
 		}
 
 		@TestVisible
@@ -290,9 +289,7 @@ public inherited sharing virtual class fflib_Application
 			Set<Id> relatedIds = new Set<Id>();
 			for(SObject relatedRecord : relatedRecords)
 			{
-				Id relatedId = (Id) relatedRecord.get(relationshipField);
-				if(relatedId!=null)
-					relatedIds.add(relatedId);
+				relatedIds.add((Id) relatedRecord.get(relationshipField));
 			}
 			return selectById(relatedIds);
 		}
@@ -418,18 +415,17 @@ public inherited sharing virtual class fflib_Application
 			// Construct Domain class passing in the queried records
 			Object domainConstructor = domainConstructorClass.newInstance();
 
-			// for backwards compatibility
-			if (domainConstructor instanceof fflib_SObjectDomain.IConstructable2)
-			{
-				return (fflib_IDomain)
-						((fflib_SObjectDomain.IConstructable2) domainConstructor)
-								.construct((List<SObject>) objects,	(SObjectType) objectType);
-			}
-			else if (domainConstructor instanceof fflib_SObjectDomain.IConstructable)
+			if (domainConstructor instanceof fflib_SObjectDomain.IConstructable)
 			{
 				return (fflib_IDomain)
 						((fflib_SObjectDomain.IConstructable) domainConstructor)
 								.construct((List<SObject>) objects);
+			}
+			else if (domainConstructor instanceof fflib_SObjectDomain.IConstructable2)
+			{
+				return (fflib_IDomain)
+						((fflib_SObjectDomain.IConstructable2) domainConstructor)
+								.construct((List<SObject>) objects,	(SObjectType) objectType);
 			}
 
 			return ((fflib_IDomainConstructor) domainConstructor)
