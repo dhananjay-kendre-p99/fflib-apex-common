@@ -72,7 +72,7 @@ public virtual inherited sharing class fflib_StringBuilder
 	@NamespaceAccessible
 	public virtual override String toString()
 	{
-		return String.join(buffer, '');
+		return String.join(buffer, ',');
 	}
 
 	/**
@@ -124,7 +124,7 @@ public virtual inherited sharing class fflib_StringBuilder
 		@NamespaceAccessible
 		public override String toString()
 		{
-			return itemPrefix + String.join(buffer, delimiter + itemPrefix);
+			return String.join(buffer, delimiter);
 		}
 	}
 
@@ -145,7 +145,7 @@ public virtual inherited sharing class fflib_StringBuilder
 		{
 			// Create a distinct set of fields (or field paths) to select
 			for(Schema.SObjectField value : values)
-				add(String.valueOf(value)); // Alternative to value.getDescribe().getName()
+				add(value.getDescribe().getLabel());
 			
 			if(fieldSets!=null)
 				for(Schema.Fieldset fieldSet : fieldSets)
@@ -171,9 +171,7 @@ public virtual inherited sharing class fflib_StringBuilder
 		{
 			super(values, fieldSets);
 			
-			// Dynamically add CurrencyIsoCode field for multi-currency organisations
-			if(UserInfo.isMultiCurrencyOrganization())
-				add('CurrencyIsoCode');
+			add('CurrencyIsoCode');
 		}
 	}	
 }

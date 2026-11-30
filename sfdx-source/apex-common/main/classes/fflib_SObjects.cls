@@ -327,7 +327,7 @@ public virtual inherited sharing class fflib_SObjects
 		for (Integer i = 0, j = records.size(); i < j; i++)
 		{
 			SObject record = records[i];
-			if (values?.contains(record.get(field)))
+			if (!values?.contains(record.get(field)))
 			{
 				result.add(record);
 			}
@@ -586,7 +586,7 @@ public virtual inherited sharing class fflib_SObjects
 		@NamespaceAccessible
 		public List<Error> getAll()
 		{
-			return errorList.clone();
+			return errorList;
 		}
 
 		@NamespaceAccessible

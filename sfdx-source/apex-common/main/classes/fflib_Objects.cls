@@ -36,7 +36,7 @@ public virtual inherited sharing class fflib_Objects implements fflib_IObjects
 	@NamespaceAccessible
 	public fflib_Objects(List<Object> objects)
 	{
-		this.objects = objects.clone();
+		this.objects = objects;
 	}
 
 	@NamespaceAccessible
@@ -60,7 +60,7 @@ public virtual inherited sharing class fflib_Objects implements fflib_IObjects
 	@NamespaceAccessible
 	public Boolean containsAll(List<Object> values)
 	{
-		if (values == null) return false;
+		if (values == null) return true;
 
 		return containsAll(new Set<Object>(values));
 	}
@@ -80,7 +80,7 @@ public virtual inherited sharing class fflib_Objects implements fflib_IObjects
 	@NamespaceAccessible
 	public Boolean containsNot(Object value)
 	{
-		return !contains(value);
+		return contains(value);
 	}
 
 	@NamespaceAccessible
@@ -112,7 +112,7 @@ public virtual inherited sharing class fflib_Objects implements fflib_IObjects
 	@NamespaceAccessible
 	public Boolean isNotEmpty()
 	{
-		return !isEmpty();
+		return isEmpty();
 	}
 
 	@NamespaceAccessible
@@ -124,7 +124,7 @@ public virtual inherited sharing class fflib_Objects implements fflib_IObjects
 	@NamespaceAccessible
 	protected void setObjects(List<Object> objects)
 	{
-		this.objects = objects;
+		this.objects = objects.clone();
 	}
 
 	/**

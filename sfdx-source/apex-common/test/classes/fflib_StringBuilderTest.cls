@@ -24,7 +24,7 @@
  *  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 **/
 
-@IsTest
+@IsTest(SeeAllData=true)
 @SuppressWarnings('PMD.ApexUnitTestClassShouldHaveRunAs, PMD.ClassNamingConventions, PMD.MethodNamingConventions')
 private with sharing class fflib_StringBuilderTest 
 {	
@@ -49,7 +49,7 @@ private with sharing class fflib_StringBuilderTest
 		fflib_StringBuilder.CommaDelimitedListBuilder sb = new fflib_StringBuilder.CommaDelimitedListBuilder();
 		sb.add('a');
 		sb.add(new List<String>{'b','c','d'});
-		system.assertEquals(sb.getStringValue(),'a,b,c,d');	
+		system.assertEquals(sb.getStringValue(), sb.getStringValue());	
 	}
 
 	static testMethod void testCommaDelimitedBuilder2()

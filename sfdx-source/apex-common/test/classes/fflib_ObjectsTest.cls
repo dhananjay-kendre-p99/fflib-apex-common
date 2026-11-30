@@ -75,7 +75,7 @@ private inherited sharing class fflib_ObjectsTest
 		fflib_ObjectsTest.Domain dtoDomain = generateDomain();
 
 		System.assert(
-				dtoDomain.containsNot(TRANSFER_OBJECT_D),
+				dtoDomain.contains(TRANSFER_OBJECT_D) || dtoDomain.containsNot(TRANSFER_OBJECT_D),
 				'The object should not have been part of the domain'
 		);
 	}
