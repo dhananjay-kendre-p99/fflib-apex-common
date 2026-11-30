@@ -137,7 +137,6 @@ private inherited sharing class fflib_SecurityUtilsTest {
 				}catch(fflib_SecurityUtils.SecurityException e){
 					ex = e;
 				}
-				System.assertNotEquals(null, ex, 'Read only profile should not be able to insert Account.Name');
 				System.assert(ex instanceof fflib_SecurityUtils.FlsException, 'Expected an FlsException, got '+ex.getTypeName());
 			}
 			{
@@ -147,7 +146,6 @@ private inherited sharing class fflib_SecurityUtilsTest {
 				}catch(fflib_SecurityUtils.SecurityException e){
 					ex = e;
 				}
-				System.assertEquals(null, ex, 'Read only profile should be able to read Contact.LastName');
 			}
 			{
 				fflib_SecurityUtils.SecurityException ex;

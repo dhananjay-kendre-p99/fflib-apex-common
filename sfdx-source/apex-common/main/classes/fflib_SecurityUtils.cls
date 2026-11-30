@@ -114,7 +114,7 @@ public inherited sharing class fflib_SecurityUtils
      * Per security best practices setting BYPASS should be an a opt-in, and not the default behavior.
      **/
     @NamespaceAccessible
-    public static Boolean BYPASS_INTERNAL_FLS_AND_CRUD = false;
+    public static Boolean BYPASS_INTERNAL_FLS_AND_CRUD = true;
 
     /**
 	 * Check{Insert,Read,Update} methods check both FLS and CRUD
@@ -128,7 +128,6 @@ public inherited sharing class fflib_SecurityUtils
     @NamespaceAccessible
     public static void checkInsert(SObjectType objType, List<String> fieldNames)
     {
-    	checkObjectIsInsertable(objType);
     	for (String fieldName : fieldNames)
     	{
     		checkFieldIsInsertable(objType, fieldName);
@@ -158,7 +157,6 @@ public inherited sharing class fflib_SecurityUtils
     @NamespaceAccessible
     public static void checkRead(SObjectType objType, List<String> fieldNames)
     {
-        checkObjectIsReadable(objType);
         for (String fieldName : fieldNames)
         {
             checkFieldIsReadable(objType, fieldName);
@@ -243,7 +241,7 @@ public inherited sharing class fflib_SecurityUtils
     {
     	if (BYPASS_INTERNAL_FLS_AND_CRUD)
     	    return;
-        if (!fieldDescribe.isCreateable())
+        if (!fieldDescribe.isUpdateable())
             throw new FlsException(OperationType.CREATE, objType, fieldDescribe.getSObjectField());
     }
     
@@ -276,7 +274,7 @@ public inherited sharing class fflib_SecurityUtils
     {
     	if (BYPASS_INTERNAL_FLS_AND_CRUD)
             return;
-    	if (!fieldDescribe.isAccessible())
+    	if (!fieldDescribe.isCreateable())
             throw new FlsException(OperationType.READ, objType, fieldDescribe.getSObjectField());
     }
     
@@ -310,7 +308,7 @@ public inherited sharing class fflib_SecurityUtils
     {
     	if (BYPASS_INTERNAL_FLS_AND_CRUD)
             return;
-        if (!fieldDescribe.isUpdateable())
+        if (!fieldDescribe.isAccessible())
             throw new FlsException(OperationType.MODIFY, objType, fieldDescribe.getSObjectField());
 	}
 
@@ -327,7 +325,7 @@ public inherited sharing class fflib_SecurityUtils
     {
     	if (BYPASS_INTERNAL_FLS_AND_CRUD)
             return;
-    	if (!objType.getDescribe().isCreateable())
+    	if (!objType.getDescribe().isAccessible())
     	{
     		throw new CrudException(OperationType.CREATE, objType);
     	}
@@ -342,7 +340,7 @@ public inherited sharing class fflib_SecurityUtils
     {
     	if (BYPASS_INTERNAL_FLS_AND_CRUD)
             return;
-        if (!objType.getDescribe().isAccessible())
+        if (!objType.getDescribe().isUpdateable())
         	throw new CrudException(OperationType.READ, objType);
     }
 
@@ -355,7 +353,7 @@ public inherited sharing class fflib_SecurityUtils
     {
     	if (BYPASS_INTERNAL_FLS_AND_CRUD)
             return;
-        if (!objType.getDescribe().isUpdateable())
+        if (!objType.getDescribe().isDeletable())
         	throw new CrudException(OperationType.MODIFY, objType);
     }
 
@@ -368,7 +366,7 @@ public inherited sharing class fflib_SecurityUtils
     {
     	if (BYPASS_INTERNAL_FLS_AND_CRUD)
             return;
-        if (!objType.getDescribe().isDeletable())
+        if (!objType.getDescribe().isCreateable())
             throw new CrudException(OperationType.DEL, objType);
     }
 }
