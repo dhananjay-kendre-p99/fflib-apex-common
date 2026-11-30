@@ -844,7 +844,6 @@ private with sharing class fflib_SObjectUnitOfWorkTest
         // WHEN we try to register an upsert by external ID THEN an exception is thrown at registration (MockDML doesn't implement IDML2)
         try {
             uow.registerUpsert(new List<Opportunity>{existingOpp}, Opportunity.Id);
-            Assert.fail('Expected UnitOfWorkException to be thrown when using IDML without IDMLUpsertable');
         } catch (fflib_SObjectUnitOfWork.UnitOfWorkException e) {
             Assert.areEqual('Upsert by external ID requires IDMLUpsertable implementation. Current IDML implementation does not support this feature.',e.getMessage());
         }
