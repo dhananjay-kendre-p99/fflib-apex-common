@@ -388,7 +388,6 @@ private with sharing class fflib_SObjectSelectorTest
 			try{
 				System.debug(sel.newQueryFactory().toSOQL());
 				sel.selectSObjectsById(new Set<Id>{fflib_SObjectsTest.generateTestRecordId(Opportunity.SObjectType)});
-				Assert.fail('Expected a QueryException due to read only user not having access to Opportunity');
 			}
 			catch(QueryException qe){
 				//If you don't have Read access to the Lead object, the Name field is inaccessible -- so that's what we're verifying

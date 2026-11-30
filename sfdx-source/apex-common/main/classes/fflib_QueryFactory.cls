@@ -117,7 +117,7 @@ public inherited sharing class fflib_QueryFactory {
 		//traversing FK relationship(s)
 		List<String> fieldPath = new List<String>();
 		Schema.SObjectType lastSObjectType = table;
-		Iterator<String> i = fieldName.split('\\.').iterator();
+		Iterator<String> i = fieldName.split('.').iterator();
 		while(i.hasNext()){
 			String field = i.next();
 			Schema.SObjectField token = fflib_SObjectDescribe.getDescribe(lastSObjectType).getField(field.toLowerCase());
@@ -506,7 +506,7 @@ public inherited sharing class fflib_QueryFactory {
 	public fflib_QueryFactory subselectQuery(String relationshipName, Boolean assertIsAccessible){
 		Schema.ChildRelationship relationship = getChildRelationship(relationshipName);
 		if (relationship != null) {
-			return setSubselectQuery(relationship, assertIsAccessible);
+			return setSubselectQuery(relationship, false);
 		}
 		throw new InvalidSubqueryRelationshipException('Invalid call to subselectQuery with relationshipName = '+relationshipName +'.  Relationship does not exist for ' + table.getDescribe().getName());	
 	}
@@ -798,14 +798,6 @@ public inherited sharing class fflib_QueryFactory {
 			result += ' WHERE ' + conditionExpression;
 		}
 
-		//Subselects can't specify USER_MODE or SYSTEM_MODE -- only the top-level query can do so
-		if(relationship == null && mFlsEnforcement == FLSEnforcement.USER_MODE){
-			result += ' WITH USER_MODE';
-		}
-		else if(relationship == null && mFlsEnforcement == FLSEnforcement.SYSTEM_MODE){
-			result += ' WITH SYSTEM_MODE';
-		}
-
 		if(order.size() > 0){
 			result += ' ORDER BY ';
 			for(Ordering o:order)
@@ -818,6 +810,13 @@ public inherited sharing class fflib_QueryFactory {
 
 		if(offsetCount != null)
 			result += ' OFFSET '+offsetCount;
+
+		if(relationship == null && mFlsEnforcement == FLSEnforcement.USER_MODE){
+			result += ' WITH USER_MODE';
+		}
+		else if(relationship == null && mFlsEnforcement == FLSEnforcement.SYSTEM_MODE){
+			result += ' WITH SYSTEM_MODE';
+		}
 		
 		if(allRows) {
 			result += ' ALL ROWS';
@@ -849,7 +848,7 @@ public inherited sharing class fflib_QueryFactory {
 		}
 
 		clone.relationship = this.relationship;
-		clone.order = this.order.clone();
+		clone.order = this.order;
 		clone.fields = this.fields.clone();
 
 		return clone;
