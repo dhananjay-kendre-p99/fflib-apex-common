@@ -231,7 +231,7 @@ public virtual inherited sharing class fflib_SObjects
 	public virtual Set<Id> getParentIdFieldValues(String fieldWithDotRelation)
 	{
 		Set<Id> result = new Set<Id>();
-		List<String> relationshipParts = fieldWithDotRelation.split('\\.');
+		List<String> relationshipParts = fieldWithDotRelation.split('.');
 		Integer lastIndex = relationshipParts.size() - 1;
 		List<SObject> records = getRecords();
 		for (Integer i = 0, j = records.size(); i < j; i++){
